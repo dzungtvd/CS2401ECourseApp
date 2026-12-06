@@ -6,7 +6,7 @@ from ckeditor.fields import RichTextField
 
 
 class User(AbstractUser):
-    pass
+    avatar = models.ImageField(upload_to='avatar/%Y/%m/', null=True)
 
 
 class BaseModel(models.Model):
@@ -53,3 +53,22 @@ class Tag(BaseModel):
 
     def __str__(self):
         return self.name
+
+class Interaction(BaseModel):
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+
+    class Meta:
+        abstract = True
+
+
+class Comment(Interaction):
+    content = models.CharField(max_length=255, null=False)
+
+    def __str__(self):
+        return self.content
+
+
+class Like(Interaction):
+    class Meta:
+        unique_together = ('lesson', 'user')

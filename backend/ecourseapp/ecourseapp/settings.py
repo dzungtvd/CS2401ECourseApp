@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     'ckeditor',
     'ckeditor_uploader',
     'drf_yasg',
-    'rest_framework'
+    'rest_framework',
+    'oauth2_provider'
 ]
 
 CKEDITOR_UPLOAD_PATH = "ckeditor/lessons/"
@@ -79,6 +80,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ecourseapp.wsgi.application'
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    ]
+}
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
@@ -143,3 +149,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+CLIENT_ID = "8xOksHiv0J0GDy817YNroCq6qz8rlIaiXJNhyQZF"
+CLIENT_SECRET = "HEsifVnYqotuuVrv5wTERZwTYvDcX32T7vNy1B1h5RuMJ1GZfmVVC6f63lIKk9eG72H54jgs3uIQpaAiNE1RAJcIXXLjz5BErLKnnDOQqNfxOlQzSr2aBvQYlm1Di8Wr"
